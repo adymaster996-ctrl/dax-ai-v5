@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131b">
+  <title>Dax AI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dax AI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <aside class="sidebar" id="sidebar">
+      <button class="cancel-menu" id="cancelMenu" type="button">Cancel</button>
+      <div class="brand"><div class="brand-mark">✳</div><div><strong>Dax AI</strong><small>Your personal AI</small></div></div>
+      <button class="new-chat" id="newChat">＋ New chat</button>
+      <div class="side-label">CHATS</div>
+      <nav class="chat-list" id="chatList" aria-label="Saved chats"></nav>
+      <div class="sidebar-bottom">
+        <button class="settings-btn" id="saveAllBtn" title="Download all your chats and account as a file">💾 Save all my data</button>
+        <button class="settings-btn" id="settingsBtn">⚙ Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="offline-bar" id="offlineBar" role="status" hidden>You're offline. Dax can answer basics (hi, time, simple maths). Your chats are saved on this device.</div>
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">YOUR PERSONAL AI WORKSPACE</span><h1>Chat, research and ideas in one place.</h1></div>
+        <span class="beta-pill">V5</span>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="hero-symbol">✳</div>
+        <h2>What are we figuring out today?</h2>
+        <p>Ask questions, solve problems, research topics and plan ideas. Your chats are saved so you can pick up where you left off.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Explain a difficult topic in simple terms.">✧ <span><strong>Learn something</strong><small>Make a hard topic easy</small></span></button>
+          <button class="suggestion" data-prompt="Solve this maths problem step by step: ">∑ <span><strong>Solve a maths problem</strong><small>Show working and check it</small></span></button>
+          <button class="suggestion" data-prompt="Research this question and tell me what is known, what is uncertain, and what sources to check: ">⌕ <span><strong>Research a question</strong><small>Compare useful perspectives</small></span></button>
+        </div>
+      </section>
+
+      <section class="conversation" id="conversation" aria-live="polite"></section>
+
+      <section class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <div class="photo-preview" id="photoPreview" hidden><img id="photoThumb" alt="Attached photo"><button type="button" id="photoRemove" aria-label="Remove photo">×</button></div>
+          <div class="file-chip" id="fileChip" hidden><span id="fileChipName"></span><button type="button" id="fileRemove" aria-label="Remove file">×</button></div>
+          <div class="composer-row">
+            <button class="plus-btn" type="button" id="plusBtn" aria-label="Add" aria-haspopup="true" aria-expanded="false" title="Add photo, file and more">+</button>
+            <textarea id="message" rows="1" placeholder="Message Dax AI…" aria-label="Your message"></textarea>
+          </div>
+          <div class="composer-bottom">
+            <div class="controls">
+              <label class="select-wrap"><span>Mode</span><select id="style"><option value="all-around">All-around</option><option value="research">Research</option><option value="fast">Fast</option><option value="simple">Simple</option></select></label>
+            </div>
+            <div class="actions">
+              <button class="voice-btn" type="button" id="voiceBtn" aria-label="Talk to Dax AI" title="Talk to Dax AI">🎙</button>
+              <button class="send" type="submit" id="sendBtn" aria-label="Send message">↑</button>
+            </div>
+          </div>
+          <div class="plus-menu" id="plusMenu" role="menu" hidden>
+            <button type="button" class="plus-item" role="menuitem" data-act="photo">🖼 <span><strong>Scan a photo</strong><small>Pick one from your gallery</small></span></button>
+            <button type="button" class="plus-item" role="menuitem" data-act="camera">📸 <span><strong>Take a photo</strong><small>Use your camera</small></span></button>
+            <button type="button" class="plus-item" role="menuitem" data-act="file">📄 <span><strong>Attach a file</strong><small>PDF or text file</small></span></button>
+            <button type="button" class="plus-item" role="menuitem" data-act="research">🔎 <span><strong>Research mode</strong><small>Thorough, organized answers</small></span></button>
+            <div class="plus-sep"></div>
+            <div class="plus-label">QUICK ACTIONS</div>
+            <button type="button" class="plus-item" role="menuitem" data-act="template" data-text="Summarize this:\n">📝 <span><strong>Summarize</strong></span></button>
+            <button type="button" class="plus-item" role="menuitem" data-act="template" data-text="Explain this in simple words:\n">💡 <span><strong>Explain simply</strong></span></button>
+            <button type="button" class="plus-item" role="menuitem" data-act="template" data-text="Translate this into English:\n">🌍 <span><strong>Translate</strong></span></button>
+            <button type="button" class="plus-item" role="menuitem" data-act="template" data-text="Fix the grammar and improve this text:\n">✍️ <span><strong>Improve my writing</strong></span></button>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md,.csv,.json,.html,.css,.js,.py,.log,text/*,application/pdf" hidden>
+        </form>
+        <p class="disclaimer">AI can make mistakes. Check important information. API usage may incur charges.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <div class="settings-inner">
+      <div class="dialog-head"><div><span class="eyebrow">DAX AI</span><h2>Settings</h2></div><button class="close" id="closeSettings" aria-label="Close settings">×</button></div>
+      <div class="settings-section">
+        <div class="side-label">ACCOUNT</div>
+        <small id="whoText" class="who"></small>
+        <small id="whoEmail" class="who"></small>
+      </div>
+      <div class="settings-section">
+        <div class="side-label">AI</div>
+        <div class="provider"><span class="provider-icon gemini">✦</span><div><strong>Powered by Gemini</strong><small>Powers every answer</small></div><i id="dot-gemini"></i></div>
+        <div class="status-card"><span class="status-light"></span><div><strong id="statusTitle">Checking setup…</strong><small id="statusText">API connection status</small></div></div>
+      </div>
+      <div class="settings-section">
+        <div class="side-label">YOUR DATA</div>
+        <small class="who">Chats and your account are saved on this device, so you can log in again with all your chats even if the server resets. The saved file has your chats, photo thumbnails and a scrambled copy of your account. Keep it private.</small>
+        <button class="settings-btn" id="backupSave" title="Download all your chats as a file">💾 Save all my data</button>
+        <button class="settings-btn" id="backupLoad" title="Load chats from a backup file">⬆ Load saved data</button>
+        <input type="file" id="backupFile" accept="application/json,.json" hidden>
+      </div>
+      <div class="settings-section">
+        <div class="side-label">MORE</div>
+        <button class="settings-btn install-btn" id="installBtn" hidden>⬇ Install app</button>
+        <button class="settings-btn" id="setupBtn">❓ Setup guide</button>
+        <button class="settings-btn danger" id="logoutBtn">Log out</button>
+      </div>
+      <small class="settings-foot">Dax AI v5 · Powered by Gemini</small>
+    </div>
+  </dialog>
+
+  <div class="voice-overlay" id="voiceOverlay" role="dialog" aria-label="Voice chat" hidden>
+    <div class="voice-orb" id="voiceOrb"></div>
+    <div class="voice-status" id="voiceStatus">Connecting…</div>
+    <div class="voice-transcript" id="voiceTranscript" aria-live="polite"></div>
+    <small class="voice-tip">Headphones work best. Your chat is saved when you end the call.</small>
+    <button class="voice-end" id="voiceEnd" type="button">End</button>
+  </div>
+
+  <div class="welcome-toast" id="welcomeToast" role="status" hidden>
+    <div><strong id="welcomeTitle">Welcome</strong><small id="welcomeSub"></small></div>
+    <button type="button" id="welcomeClose" aria-label="Dismiss">×</button>
+  </div>
+
+  <dialog id="iosDialog">
+    <div class="dialog-head"><div><span class="eyebrow">INSTALL</span><h2>Add Dax AI to your Home Screen</h2></div><button class="close" id="closeIos" aria-label="Close">×</button></div>
+    <ol><li>Tap the <strong>Share</strong> button in Safari.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
+  </dialog>
+
+  <dialog id="setupDialog">
+    <div class="dialog-head"><div><span class="eyebrow">GET STARTED</span><h2>Connect Dax AI</h2></div><button class="close" id="closeDialog" aria-label="Close">×</button></div>
+    <p>Dax AI is powered by Google Gemini. Your API key stays on your server, not in the browser.</p>
+    <ol>
+      <li>Get a free Gemini key at <a href="https://aistudio.google.com/" target="_blank" rel="noreferrer">Google AI Studio</a>.</li>
+      <li>Copy <code>.env.example</code> to <code>.env</code> and add your key.</li>
+      <li>Run <code>npm install</code>, then <code>npm start</code>, and open <code>http://localhost:3000</code>.</li>
+    </ol>
+    <div class="notice">For a public launch, add authentication, rate limiting, budget limits, and privacy terms before sharing the app.</div>
+    <button class="primary" id="gotIt">Got it</button>
+  </dialog>
+  <script src="/offline.js"></script>
+  <script src="/app.js"></script>
+  <script src="/voice.js"></script>
+</body>
+</html>
